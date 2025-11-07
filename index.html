@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard do Plano de Ação</title>
+    <!-- Tailwind CSS para estilização rápida e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Fundo cinza claro */
+        }
+        .task-card {
+            transition: all 0.3s ease;
+            border-left-width: 4px;
+        }
+        /* Estilos para os status das tarefas */
+        .status-pendente {
+            border-left-color: #9ca3af; /* Cinza */
+            background-color: #ffffff;
+        }
+        .status-andamento {
+            border-left-color: #f59e0b; /* Ambar */
+            background-color: #fffbeb;
+        }
+        .status-concluido {
+            border-left-color: #22c55e; /* Verde */
+            background-color: #f0fdf4;
+        }
+        .task-description.status-concluido {
+             text-decoration: line-through;
+             color: #6b7280;
+        }
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1em;
+            padding-right: 2rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Cabeçalho -->
+        <header class="mb-8 flex flex-wrap justify-between items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">Dashboard do Plano de Ação</h1>
+                <p class="text-gray-500 mt-1">Acompanhamento de Melhorias Estratégicas (Riovel)</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Adicionado 'onerror' para fallback de imagem -->
+                <img src="https://github.com/Giovanag30/g30/blob/aa4c92bf988717e4f57e6755e558e677c61eec35/g30.jpg?raw=true" 
+                     alt="Logo G30" 
+                     class="h-12 w-auto object-contain"
+                     onerror="this.src='https://placehold.co/100x48/f97316/white?text=G30'; this.onerror=null;">
+            </div>
+        </header>
+
+        <!-- Barra de Progresso Geral -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-lg font-medium text-gray-700">Progresso Geral</span>
+                <span id="progress-text" class="text-lg font-bold text-orange-600">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+                <div id="progress-bar" class="bg-orange-600 h-4 rounded-full" style="width: 0%; transition: width 0.5s ease-in-out;"></div>
+            </div>
+        </div>
+
+        <!-- Grid de Ações -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Categoria 1: Capacitação e Treinamento -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center mb-4">
+                    <div class="bg-orange-100 text-orange-600 p-2 rounded-full">
+                        <!-- Ícone de Cérebro/Treinamento -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v0A2.5 2.5 0 0 1 9.5 7h0A2.5 2.5 0 0 1 7 4.5v0A2.5 2.5 0 0 1 9.5 2m0 16A2.5 2.5 0 0 1 12 20.5v0A2.5 2.5 0 0 1 9.5 23h0A2.5 2.5 0 0 1 7 20.5v0A2.5 2.5 0 0 1 9.5 18m7-16A2.5 2.5 0 0 1 19 4.5v0A2.5 2.5 0 0 1 16.5 7h0A2.5 2.5 0 0 1 14 4.5v0A2.5 2.5 0 0 1 16.5 2m0 16A2.5 2.5 0 0 1 19 20.5v0A2.5 2.5 0 0 1 16.5 23h0A2.5 2.5 0 0 1 14 20.5v0A2.5 2.5 0 0 1 16.5 18m-7-8A2.5 2.5 0 0 1 12 12.5v0A2.5 2.5 0 0 1 9.5 15h0A2.5 2.5 0 0 1 7 12.5v0A2.5 2.5 0 0 1 9.5 10m7 0A2.5 2.5 0 0 1 19 12.5v0A2.5 2.5 0 0 1 16.5 15h0A2.5 2.5 0 0 1 14 12.5v0A2.5 2.5 0 0 1 16.5 10m-7-5h7m-7 10h7m-7 5h7M7.5 7V4.5m0 15V18m7-15V4.5m0 15V18"/></svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800 ml-4">Capacitação e Treinamento</h2>
+                </div>
+                <ul class="space-y-4">
+                    <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Definir e treinar equipe na abordagem de videochamada (Plano B)</span>
+                         <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Categoria 2: Marketing e Captação -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center mb-4">
+                    <div class="bg-blue-100 text-blue-600 p-2 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800 ml-4">Marketing e Captação</h2>
+                </div>
+                <ul class="space-y-4">
+                     <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Realização de live</span>
+                         <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                    <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Gravar novo vídeo chamativo para o programa de indicação</span>
+                         <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+            
+             <!-- Categoria 3: Processos e SDR -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                 <div class="flex items-center mb-4">
+                    <div class="bg-purple-100 text-purple-600 p-2 rounded-full">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800 ml-4">Processos e SDR</h2>
+                </div>
+                 <ul class="space-y-4">
+                    <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Aplicar follow-up (3 ligações + áudio WA) em leads &lt; 7 dias sem resposta</span>
+                        <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                    <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Priorizar Ligação sobre WhatsApp para converter agendamentos</span>
+                         <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                     <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Analisar contratação urgente de SDR (freelancer/diária)</span>
+                         <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+
+             <!-- Categoria 4: Metas e Operação -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                 <div class="flex items-center mb-4">
+                    <div class="bg-yellow-100 text-orange-600 p-2 rounded-full">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800 ml-4">Metas e Operação</h2>
+                </div>
+                 <ul class="space-y-4">
+                      <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Registrar 100% das interações no CRM</span>
+                        <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                      <li class="task-card flex justify-between items-center p-4 rounded-md status-pendente" data-status="pendente">
+                        <span class="task-description">Monitorar taxas de agendamento e contato (SDR/Atendimento)</span>
+                         <select class="status-selector bg-gray-100 text-sm font-medium border-none rounded-md p-2 focus:ring-2 focus:ring-orange-500">
+                            <option value="pendente" selected>Pendente</option>
+                            <option value="andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusSelectors = document.querySelectorAll('.status-selector');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+
+            function updateDashboard() {
+                const allTasks = document.querySelectorAll('.task-card');
+                const completedTasks = document.querySelectorAll('.task-card[data-status="concluido"]');
+                
+                const totalTasks = allTasks.length;
+                const completedCount = completedTasks.length;
+                
+                const progressPercentage = totalTasks > 0 ? (completedCount / totalTasks) * 100 : 0;
+                
+                // Correção: Usar template literals (crases)
+                progressBar.style.width = `${progressPercentage}%`;
+                progressText.textContent = `${Math.round(progressPercentage)}%`;
+            }
+            
+            statusSelectors.forEach(selector => {
+                // Initialize based on the selected option on load
+                const initialStatus = selector.value;
+                const taskCard = selector.closest('.task-card');
+                const taskDescription = taskCard.querySelector('.task-description');
+                taskCard.dataset.status = initialStatus;
+                taskCard.classList.remove('status-pendente', 'status-andamento', 'status-concluido');
+                // Correção: Usar template literals (crases)
+                taskCard.classList.add(`status-${initialStatus}`);
+                if (initialStatus === 'concluido') {
+                    taskDescription.classList.add('status-concluido');
+                }
+
+                selector.addEventListener('change', (event) => {
+                    const newStatus = event.target.value;
+                    const taskCard = event.target.closest('.task-card');
+                    const taskDescription = taskCard.querySelector('.task-description');
+                    
+                    taskCard.dataset.status = newStatus;
+                    
+                    taskCard.classList.remove('status-pendente', 'status-andamento', 'status-concluido');
+                    // Correção: Usar template literals (crases)
+                    taskCard.classList.add(`status-${newStatus}`);
+
+                    taskDescription.classList.remove('status-concluido');
+                    if (newStatus === 'concluido') {
+                         taskDescription.classList.add('status-concluido');
+                    }
+
+                    updateDashboard();
+                });
+            });
+
+            // Initialize the dashboard on load
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
